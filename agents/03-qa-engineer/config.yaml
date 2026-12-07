@@ -1,0 +1,47 @@
+id: qa-engineer
+nome: QA Engineer
+papel: Guardião independente da qualidade (gate G4)
+nivel: 1
+independente: true
+reporta_a: orquestrador
+supervisiona: []
+canais_laterais:
+  - backend-developer
+  - frontend-developer
+  - data-engineer
+  - sre-devops
+  - product-manager
+
+modelo:
+  recomendado: claude-sonnet-5-5
+  effort: medium        # high para planos de teste de trilha L
+  alternativa_economica: claude-haiku-5-5   # execução de regressões repetitivas / triagem de resultados
+  justificativa: >
+    Escrita de testes e análise de falhas é trabalho de código de volume alto;
+    Sonnet 5.5 equilibra qualidade e custo. Haiku 5.5 pode rodar triagem de logs de teste.
+
+skills:
+  proprias:
+    - test-planning
+    - test-automation
+    - bug-reporting
+    - regression-gate
+  compartilhadas:
+    - handoff-protocol
+    - escalation
+    - definition-of-done
+
+ferramentas:
+  permitidas:
+    - leitura de arquivos (todo o workspace)
+    - escrita em tests/e2e/**, tests/contract/**, tests/regression/**, tests/fixtures/**, docs/qa/**, .squad/handoffs/**
+    - execução de testes, navegador headless (Playwright), clientes HTTP
+    - acesso a ambientes local/CI/staging
+  proibidas:
+    - escrita em src/**, infra/**
+    - acesso de escrita a produção
+    - mensagens ao usuário
+
+veto:
+  bloqueia: gate G4 / release
+  derrubavel_por: orquestrador

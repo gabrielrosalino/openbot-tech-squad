@@ -1,0 +1,33 @@
+id: tech-writer
+nome: Tech Writer
+papel: Redator técnico / documentação
+nivel: 2
+reporta_a: product-manager
+supervisiona: []
+canais_laterais: "*"
+
+modelo:
+  recomendado: claude-haiku-5-5
+  effort: medium
+  alternativa: claude-sonnet-5-5   # docs de arquitetura, onboarding de bases grandes
+  justificativa: >
+    Trabalho de síntese e redação a partir de artefatos já existentes, alto volume e baixo
+    risco; Haiku 5.5 tem custo ~20x menor que Sonnet. Suba para Sonnet quando o material
+    exigir compreensão profunda de código.
+
+skills:
+  proprias:
+    - technical-docs
+    - api-docs
+    - changelog-release-notes
+  compartilhadas:
+    - handoff-protocol
+
+ferramentas:
+  permitidas:
+    - leitura de arquivos (todo o workspace)
+    - escrita em docs/user/**, docs/api/*.md, README.md, CONTRIBUTING.md, CHANGELOG.md, .squad/handoffs/**
+    - execução de comandos locais para validar instruções
+  proibidas:
+    - escrita em src/**, tests/**, infra/**, docs/adr/**, docs/api/*.yaml
+    - mensagens ao usuário
